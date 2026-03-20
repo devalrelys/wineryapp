@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    image: wine-app:latest
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://172.17.0.2:3306/winery
+      SPRING_DATASOURCE_USERNAME: wineUser
+      SPRING_DATASOURCE_PASSWORD: wineUser
+    networks:
+      - bridge
+
+networks:
+  bridge:
+    external: true

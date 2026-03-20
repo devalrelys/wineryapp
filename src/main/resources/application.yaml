@@ -1,0 +1,21 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: WineStorageRestClients
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mariadb://172.17.0.2:3306/winery}
+    username: ${SPRING_DATASOURCE_USERNAME:wineUser}
+    password: ${SPRING_DATASOURCE_PASSWORD:wineUser}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MariaDBDialect
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+    version: openapi_3_0
+  packages-to-scan: be.alrelys.winestoragerestclients
